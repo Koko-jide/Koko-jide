@@ -2,12 +2,32 @@
   <img src="https://raw.githubusercontent.com/Koko-jide/Koko-jide/refs/heads/main/assets/profile.svg" alt="animated ascii profile card" width="100%" />
 </p>
 
-## Hi, I'm Koko 👋
+# Hey, I'm Korewa
 
-Software engineering student exploring frontend, product and UX, and building human-centred software.
+Software Engineering student exploring the intersection of technology, creativity and people.
 
-- 🔭 Currently learning by building
-- 🛠️ Stack: HTML, CSS, JavaScript, React
-- 🎨 Also: Figma, Python & WordPress
+I enjoy building things, experimenting with ideas, and figuring out how technology can become more useful, accessible and human.
 
-<!-- Optional: add links here -->
+### Currently exploring
+
+- Frontend development and software engineering
+- Product thinking and user-centred design
+- Creative technology and responsible AI
+- Learning through building and experimentation
+
+### Things I'm tinkering with
+
+- **Cafeteria Quiet** — Exploring how simple data insights could help students find calmer cafeteria periods.
+- **Context-Aware Privacy Tools** — Exploring ways to make online privacy policies easier to understand through personalised, clause-linked summaries.
+
+### My toolkit
+
+`HTML` `CSS` `JavaScript` `React` `Python` `Git` `WordPress` `Figma`
+
+### Asides coding...
+
+Creative technology, design rabbit holes, music, and occasionally wondering why something works until I decide to build it myself.
+
+---
+
+*Still learning. Still experimenting. Always curious.* ✦
