@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Kali-Linux-terminal-styled neofetch profile SVG generator.
+Whimsical terminal-style GitHub profile card generator.
 
-Same engine as the original script, but wrapped in a dark terminal window
-(title bar + traffic-light dots) and recolored to match the classic
-Kali look: red "user@host" header/prompt, cyan/blue field values,
-light-blue ASCII art, navy window background.
+Creates an animated SVG profile card with:
+- A custom terminal window
+- ASCII avatar artwork
+- Personal profile details
+- GitHub activity statistics
+- A rotating command-line prompt
 
-Env vars:
-  GITHUB_LOGIN   - github username to fetch stats for (required)
-  GITHUB_TOKEN   - token with at least public read access (required for live stats)
-  AVATAR_PATH    - optional explicit path to an avatar image
-  OUT_PATH       - output svg path (default: profile.svg)
+Environment variables:
+  GITHUB_LOGIN   - GitHub username
+  GITHUB_TOKEN   - token for live GitHub statistics
+  AVATAR_PATH    - optional path to an avatar image
+  OUT_PATH       - output SVG path
 """
 
 import os
@@ -31,39 +33,43 @@ OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 # ---------------------------------------------------------------------------
 PROFILE_FIELDS = [
     ("Role", "software engineering student"),
-    ("Focus", "frontend & product thinking"),
-    ("Exploring", "creative technology & ethical AI"),
+    ("Interests", "frontend, product & UX"),
+    ("Exploring", "creative tech & ethical AI"),
     ("Building", "human-centred software"),
+    ("Currently", "learning by building"),
     ("Stack", "html, css, javascript, react"),
-    ("Learning", "python & software engineering"),
-    ("GitHub", f"github.com/{LOGIN}"),
+    ("Also", "figma, python & wordpress"),
 ]
 
-# ---- color scheme -----------------------------------------------------
-BG_COLOR = "#0b1120"     # terminal window background (deep navy)
-TITLEBAR_COLOR = "#245456"    # title bar strip
-TITLE_TEXT_COLOR = "#7f8aa6"
-ACCENT = "#C68B83"            # ASCII art color (light blue dots)
-HEADER_COLOR = "#e8384f"       # bold red "login@login" header + prompt user/path
-LABEL_COLOR = "#ffffff"        # bold field labels
-VALUE_COLOR = "#5dc9f2"        # field values (cyan/blue)
-PALETTE = ["#173B3D",
+# ---- personal color scheme -----------------------------------------------------
+BG_COLOR = "#23292A"          # espresso ink
+TITLEBAR_COLOR = "#0C4A52"    # deep sea teal
+TITLE_TEXT_COLOR = "#F7F3EF"  # warm alabaster
+
+ACCENT = "#C68B83"            # dusty rose
+HEADER_COLOR = "#C59B5F"      # burnished brass
+LABEL_COLOR = "#F7F3EF"       # warm alabaster
+VALUE_COLOR = "#E6C9C2"       # soft rose-tinted text
+
+PALETTE = [
     "#0C4A52",
+    "#173B3D",
     "#C68B83",
     "#C59B5F",
     "#F7F3EF",
     "#23292A",]
 
 PROMPT_COMMANDS = [
-    "building things that matter",
-    "learning by doing",
-    "exploring creative technology",
-    "making technology more human",
+    "hello, curious internet stranger",
+    "building little things with big ideas",
+    "learning one bug at a time",
+    "making technology a little more human",
+    "currently somewhere between design and code",
 ]
-PROMPT_TYPE_SPEED = 0.08
-PROMPT_DELETE_SPEED = 0.045
-PROMPT_HOLD_TIME = 1.1
-PROMPT_GAP_TIME = 0.4
+PROMPT_TYPE_SPEED = 0.065
+PROMPT_DELETE_SPEED = 0.035
+PROMPT_HOLD_TIME = 1.5
+PROMPT_GAP_TIME = 0.5
 PROMPT_CHAR_W = 9.0
 
 # RAMP = " .:-=+*#%@"
@@ -423,11 +429,11 @@ def build_svg(art_rows, fields):
         delay = 0.5 + len(fields) * 0.06 + i * 0.05
         swatch_lines.append(
             f'\n      <rect x="{x:.1f}" y="{swatch_y:.1f}" width="{SWATCH}" height="{SWATCH}" rx="3" '
-            f'fill="{color}" stroke="#2a3350" stroke-width="1" class="swatch" style="animation-delay:{delay:.2f}s" />'
+            f'fill="{color}" stroke="#49696A" stroke-width="1" class="swatch" style="animation-delay:{delay:.2f}s" />'
         )
     swatch_svg = "".join(swatch_lines)
 
-    prompt_line1 = f"┌──({LOGIN}@github-[~]"
+    prompt_line1 = f"┌──({LOGIN}@github)"
     prompt_line2 = "└─$ "
 
     typed_x = PAD + (len(prompt_line2) + 1) * 9.0
@@ -446,7 +452,7 @@ def build_svg(art_rows, fields):
     W = max(W, typed_x + cmd_max_w + PAD)
 
     # --- window chrome (title bar + traffic-light dots + title label) -----
-    title_text = f"{LOGIN}@github: ~"
+    title_text = f"{LOGIN} — a little corner of the internet"
     chrome_svg = f'''
   <rect x="0" y="0" width="{W:.0f}" height="{H:.0f}" rx="10" fill="{BG_COLOR}" />
   <path d="M0,10 a10,10 0 0 1 10,-10 h{W-20:.0f} a10,10 0 0 1 10,10 v{TITLEBAR_H-10:.0f} h-{W:.0f} z"
@@ -455,7 +461,7 @@ def build_svg(art_rows, fields):
   <circle cx="46" cy="{TITLEBAR_H/2:.0f}" r="6" fill="#febc2e" />
   <circle cx="68" cy="{TITLEBAR_H/2:.0f}" r="6" fill="#28c840" />
   <text x="{W/2:.0f}" y="{TITLEBAR_H/2 + 5:.0f}" text-anchor="middle" class="titletext">{xml_escape(title_text)}</text>
-  <line x1="0" y1="{TITLEBAR_H}" x2="{W:.0f}" y2="{TITLEBAR_H}" stroke="#1f2740" stroke-width="1" />'''
+  <line x1="0" y1="{TITLEBAR_H}" x2="{W:.0f}" y2="{TITLEBAR_H}" stroke="#49696A" stroke-width="1" />'''
 
     return f'''<svg width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -496,18 +502,16 @@ def main():
         print(f"using avatar image: {avatar_path}")
         art_rows = ascii_rows_from_image(avatar_path)
     else:
-        print("no avatar found, using procedural Kali-dragon placeholder art")
+        print("no avatar found, using procedural placeholder art")
         art_rows = ascii_rows_dragon()
 
     stats = fetch_github_stats(LOGIN, TOKEN)
 
     fields = list(PROFILE_FIELDS)
     fields.extend([
-        ("GitHub.Repos", stats["repos"]),
-        ("GitHub.Stars", stats["stars"]),
-        ("GitHub.Followers", stats["followers"]),
-        ("GitHub.Languages", stats["top_languages"]),
-        ('GitHub.Contributions', stats["contributions"])
+           ("Repositories", stats["repos"]),
+           ("Languages", stats["top_languages"]),
+          ("Contributions", stats["contributions"]),
     ])
 
     svg = build_svg(art_rows, fields)
