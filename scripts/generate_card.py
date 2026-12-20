@@ -22,7 +22,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 random.seed()
 
-LOGIN = os.environ.get("GITHUB_LOGIN", "kali")
+LOGIN = os.environ.get("GITHUB_LOGIN", "Koko-jide")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 
@@ -30,34 +30,35 @@ OUT_PATH = os.environ.get("OUT_PATH", "assets/profile.svg")
 # Field list shown on the right, neofetch-style.
 # ---------------------------------------------------------------------------
 PROFILE_FIELDS = [
-    ("Role", "informatics student"),
-    ("Focus", "junior web developer & cybersecurity enthusiast"),
-    ("Stack.Frontend", "html, css, javascript"),
-    ("Stack.Backend", "php, laravel, codeigniter"),
-    ("Stack.Scripting", "python"),
-    ("Stack.Database", "mysql"),
-    ("Stack.Security", "burp suite"),
-    ("Environment", "linux, git, github, vscode"),
-    ("Interests", "cybersecurity"),
-    ("Contact.GitHub", f"github.com/{LOGIN}"),
-    ("Contact.Telegram", "t.me/pangeran1337"),
+    ("Role", "software engineering student"),
+    ("Focus", "frontend & product thinking"),
+    ("Exploring", "creative technology & ethical AI"),
+    ("Building", "human-centred software"),
+    ("Stack", "html, css, javascript, react"),
+    ("Learning", "python & software engineering"),
+    ("GitHub", f"github.com/{LOGIN}"),
 ]
 
-# ---- Kali color scheme -----------------------------------------------------
-BG_COLOR = "#0b1120"          # terminal window background (deep navy)
-TITLEBAR_COLOR = "#141c30"    # title bar strip
+# ---- color scheme -----------------------------------------------------
+BG_COLOR = "#0b1120"     # terminal window background (deep navy)
+TITLEBAR_COLOR = "#245456"    # title bar strip
 TITLE_TEXT_COLOR = "#7f8aa6"
-ACCENT = "#5dc9f2"             # ASCII art color (light blue dots)
+ACCENT = "#C68B83"            # ASCII art color (light blue dots)
 HEADER_COLOR = "#e8384f"       # bold red "login@login" header + prompt user/path
 LABEL_COLOR = "#ffffff"        # bold field labels
 VALUE_COLOR = "#5dc9f2"        # field values (cyan/blue)
-PALETTE = ["#0b1120", "#e8384f", "#3ddc84", "#ffd166", "#4d8cff",
-           "#b16cff", "#39e0d0", "#e8e8e8"]
+PALETTE = ["#173B3D",
+    "#0C4A52",
+    "#C68B83",
+    "#C59B5F",
+    "#F7F3EF",
+    "#23292A",]
 
 PROMPT_COMMANDS = [
-    "informatics student",
-    "junior web developer",
-    "cybersecurity enthusiast",
+    "building things that matter",
+    "learning by doing",
+    "exploring creative technology",
+    "making technology more human",
 ]
 PROMPT_TYPE_SPEED = 0.08
 PROMPT_DELETE_SPEED = 0.045
