@@ -4,7 +4,7 @@ Whimsical terminal-style GitHub profile card generator.
 
 Creates an animated SVG profile card with:
 - A custom terminal window
-- A cute ASCII cat, or custom avatar artwork
+- A cute ASCII flower, or custom avatar artwork
 - Personal profile details
 - GitHub activity statistics
 - A rotating command-line prompt
@@ -128,24 +128,25 @@ def ascii_rows_from_image(path):
     return out_rows
 
 
-def ascii_rows_cat():
+def ascii_rows_flower():
     art = [
-        r"              /\_/\               ",
-        r"             ( o.o )              ",
-        r"              > ^ <               ",
-        "",
-        r'          .-"""""""-.',
-        r"         /  .     .  \ ",
-        r"        |      ^      |",
-        r"        |   \_____/   |",
-        r"         \  '-----'  /",
-        r"          '._     _.'",
-        r"             | |",
-        r"         ____| |____",
-        r"        /           \ ",
-        r"       /  /       \  \ ",
-        r"      /__/         \__\ ",
-        r"        (__)     (__)",
+        r"          *         .-.         *",
+        r"                 .-'   '-.",
+        r"              .-'  .---.  '-.",
+        r"          .  /   .'   '.   \  .",
+        r"            ;   /  ^.^  \   ;",
+        r"            |  |   \_/   |  |",
+        r"            ;   \       /   ;",
+        r"          .  \   '-----'   /  .",
+        r"              '-.       .-'",
+        r"                 '-----'",
+        r"                    |",
+        r"                 \  |  /",
+        r"                  \ | /",
+        r"                   \|/",
+        r"                    |",
+        "                   / \\",
+        "                  /___\\",
     ]
     return [row.center(ART_COLS) for row in art]
 
@@ -479,8 +480,8 @@ def main():
         print(f"using avatar image: {avatar_path}")
         art_rows = ascii_rows_from_image(avatar_path)
     else:
-        print("using cute ASCII cat artwork")
-        art_rows = ascii_rows_cat()
+        print("using cute ASCII flower artwork")
+        art_rows = ascii_rows_flower()
 
     stats = fetch_github_stats(LOGIN, TOKEN)
 
