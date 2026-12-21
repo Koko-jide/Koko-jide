@@ -4,7 +4,7 @@ Whimsical terminal-style GitHub profile card generator.
 
 Creates an animated SVG profile card with:
 - A custom terminal window
-- ASCII avatar artwork
+- A cute ASCII cat, or custom avatar artwork
 - Personal profile details
 - GitHub activity statistics
 - A rotating command-line prompt
@@ -18,11 +18,7 @@ Environment variables:
 
 import os
 import sys
-import random
-import glob
 from xml.sax.saxutils import escape as xml_escape
-
-random.seed()
 
 LOGIN = os.environ.get("GITHUB_LOGIN", "Koko-jide")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -82,17 +78,6 @@ ART_COLS = 40
 TITLEBAR_H = 34
 
 
-def find_avatar():
-    explicit = os.environ.get("AVATAR_PATH")
-    if explicit and os.path.exists(explicit):
-        return explicit
-    for pattern in ("assets/avatar.*", "avatar.*", ".github/avatar.*"):
-        matches = glob.glob(pattern)
-        if matches:
-            return matches[0]
-    return None
-
-
 def ascii_rows_from_image(path):
     from PIL import Image
     import numpy as np
@@ -143,36 +128,26 @@ def ascii_rows_from_image(path):
     return out_rows
 
 
-def ascii_rows_dragon():
-    """Procedural Kali-dragon-ish silhouette (stylized, dotted) when no
-    avatar is provided — echoes the curled-tail dragon look of the
-    reference screenshot using the character ramp for shading."""
-    rows_n = max(1, round(ART_COLS * (CELL_W / CELL_H)))
-    mid_chars = ":;."
-
-    def in_dragon(x, y):
-        nx = (x - ART_COLS * 0.42) / (ART_COLS / 2)
-        ny = (y - rows_n * 0.5) / (rows_n / 2)
-        # a loose spiral/curl shape reminiscent of the Kali dragon curve
-        r = (nx ** 2 + ny ** 2) ** 0.5
-        theta = (nx * 3.4 + ny * 2.1)
-        spiral = abs((r * 5.0 - theta) % 2.0 - 1.0) < 0.22
-        body = r < 0.9
-        return spiral and body
-
-    out_rows = []
-    for y in range(rows_n):
-        line = []
-        for x in range(ART_COLS):
-            if in_dragon(x, y):
-                if random.random() < 0.12:
-                    line.append(" ")
-                else:
-                    line.append(random.choice(mid_chars))
-            else:
-                line.append(" ")
-        out_rows.append("".join(line))
-    return out_rows
+def ascii_rows_cat():
+    art = [
+        r"              /\_/\               ",
+        r"             ( o.o )              ",
+        r"              > ^ <               ",
+        "",
+        r'          .-"""""""-.',
+        r"         /  .     .  \ ",
+        r"        |      ^      |",
+        r"        |   \_____/   |",
+        r"         \  '-----'  /",
+        r"          '._     _.'",
+        r"             | |",
+        r"         ____| |____",
+        r"        /           \ ",
+        r"       /  /       \  \ ",
+        r"      /__/         \__\ ",
+        r"        (__)     (__)",
+    ]
+    return [row.center(ART_COLS) for row in art]
 
 
 def build_prompt_typing_svg(commands, x, y):
@@ -497,13 +472,15 @@ def build_svg(art_rows, fields):
 
 
 def main():
-    avatar_path = find_avatar()
+    avatar_path = os.environ.get("AVATAR_PATH")
     if avatar_path:
+        if not os.path.isfile(avatar_path):
+            raise FileNotFoundError(f"avatar image not found: {avatar_path}")
         print(f"using avatar image: {avatar_path}")
         art_rows = ascii_rows_from_image(avatar_path)
     else:
-        print("no avatar found, using procedural placeholder art")
-        art_rows = ascii_rows_dragon()
+        print("using cute ASCII cat artwork")
+        art_rows = ascii_rows_cat()
 
     stats = fetch_github_stats(LOGIN, TOKEN)
 
